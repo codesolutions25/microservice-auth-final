@@ -24,6 +24,7 @@ model Usuario {
   persona   Persona  @relation(fields: [personaId], references: [id])
   creadoEn  DateTime @default(now())
   actualizadoEn DateTime @updatedAt
+  @@map("usuario")
 }
 
 model Persona {
@@ -34,4 +35,5 @@ model Persona {
   direccion String?
   telefono  String?
   usuario   Usuario[]  
+  @@map("persona")
 }
