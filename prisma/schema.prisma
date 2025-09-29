@@ -20,20 +20,18 @@ model Usuario {
   password  String
   email     String   @unique
   activo    Boolean  @default(true)
-  personaid Int     
+  personaId Int     
   persona   Persona  @relation(fields: [personaId], references: [id])
-  creadoen  DateTime @default(now())
-  actualizadoen DateTime @updatedAt
-  @@map("usuario")
+  creadoEn  DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
 }
 
 model Persona {
   id        Int      @id @default(autoincrement())
   nombre    String
   apellido  String
-  fechanacimiento DateTime?
+  fechaNacimiento DateTime?
   direccion String?
   telefono  String?
-  usuario   usuario[]  
-  @@map("persona")
+  usuario   Usuario[]  
 }
